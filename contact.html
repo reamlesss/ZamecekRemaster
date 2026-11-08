@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Kontaktujte Zámeček Kaliště. Vyberte téma zprávy a napište nám o ubytování, restauraci, svatbě nebo jiné otázce."
+    />
+    <meta name="theme-color" content="#f7f0e6" />
+    <title>Kontakt — Zámeček Kaliště</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Přejít k obsahu</a>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="index.html#top" aria-label="Zámeček Kaliště — úvod">
+          <span class="brand-logos" aria-hidden="true">
+            <img class="brand-logo brand-logo-dark" src="Images/Logo.png" alt="" />
+            <img class="brand-logo brand-logo-light" src="Images/lightmode-logo.png" alt="" />
+          </span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-toggle-lines" aria-hidden="true"></span>
+          <span class="sr-only">Otevřít navigaci</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Hlavní navigace">
+          <a href="index.html">Zámeček</a>
+          <a href="accommodations.html">Ubytování</a>
+          <a href="index.html#zazitky">Zážitky</a>
+          <a href="photos.html">Fotogalerie</a>
+          <a href="menu.html">Jídelní lístek</a>
+          <a href="weddings.html">Svatby &amp; akce</a>
+          <a href="contact.html" aria-current="page">Kontakt</a>
+          <a class="nav-cta" href="reservations.html">Rezervovat <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="contact-page section-pad">
+      <div class="contact-page-grid page-width">
+        <section class="contact-page-copy" aria-labelledby="contact-title">
+          <p class="eyebrow"><span></span> Jsme tu pro vás</p>
+          <h1 class="section-title" id="contact-title">Napište nám.</h1>
+          <p>
+            Vyberte téma zprávy a napište nám. Rádi s vámi probereme
+            ubytování, restauraci, svatby i další otázky.
+          </p>
+          <div class="contact-page-details">
+            <span class="contact-card-label">Raději zavoláte?</span>
+            <a class="contact-phone" href="tel:+420603543629">+420 603 543 629</a>
+            <a class="contact-phone" href="tel:+420603814590">+420 603 814 590</a>
+            <span class="contact-card-label">Nebo napište e-mail</span>
+            <a class="contact-email" href="mailto:nazamecku.provoz@seznam.cz">nazamecku.provoz@seznam.cz</a>
+            <address class="address-location">
+              <img src="location-pin.svg" alt="" />
+              <span>Poddubí 55<br />251 65 Kaliště</span>
+            </address>
+          </div>
+        </section>
+
+        <form class="site-contact-form contact-page-form" data-contact-form>
+          <label class="contact-form-field">
+            <span>Téma zprávy</span>
+            <select name="topic" required>
+              <option value="ubytovani">Ubytování a rezervace</option>
+              <option value="svatby">Svatby</option>
+              <option value="restaurace">Restaurace a jídelní lístek</option>
+              <option value="firemni-akce">Firemní akce</option>
+              <option value="jine">Jiné</option>
+            </select>
+          </label>
+          <label class="contact-form-field">
+            <span>Vaše jméno</span>
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="contact-form-field">
+            <span>E-mail</span>
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label class="contact-form-field">
+            <span>Telefon <small>(nepovinné)</small></span>
+            <input type="tel" name="phone" autocomplete="tel" />
+          </label>
+          <label class="contact-form-field">
+            <span>Zpráva</span>
+            <textarea name="message" rows="6" required></textarea>
+          </label>
+          <button class="button contact-form-submit" type="submit" disabled>Odeslat</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner page-width">
+        <a class="brand footer-brand" href="index.html#top" aria-label="Zámeček Kaliště — zpět na úvod">
+          <span class="brand-name">Zámeček Kaliště</span>
+        </a>
+        <p>Pro chvíle, na které se nezapomíná.</p>
+        <a class="back-top" href="#top">Zpět nahoru <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="footer-bottom page-width"><span>© <span data-current-year></span> Zámeček Kaliště</span><span>S láskou v Posázaví</span></div>
+    </footer>
+  </body>
+</html>

@@ -27,10 +27,10 @@
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="brand" href="index.html#top" aria-label="Zámeček Kaliště — úvod">
-          <picture>
-            <source srcset="Images/lightmode-logo.png" media="(prefers-color-scheme: light)" />
-            <img class="brand-logo" src="Logo.png" alt="" />
-          </picture>
+          <span class="brand-logos" aria-hidden="true">
+            <img class="brand-logo brand-logo-dark" src="Images/Logo.png" alt="" />
+            <img class="brand-logo brand-logo-light" src="Images/lightmode-logo.png" alt="" />
+          </span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
           <span class="menu-toggle-lines" aria-hidden="true"></span><span class="sr-only">Otevřít navigaci</span>
@@ -42,7 +42,7 @@
           <a href="photos.html">Fotogalerie</a>
           <a href="menu.html" aria-current="page">Jídelní lístek</a>
           <a href="weddings.html">Svatby &amp; akce</a>
-          <a href="index.html#kontakt">Kontakt</a>
+          <a href="contact.html">Kontakt</a>
           <a class="nav-cta" href="reservations.html">Rezervovat <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -80,22 +80,7 @@
           </div>
           <div class="menu-contact">
             <p>Chcete se zeptat na aktuální nabídku nebo rezervovat stůl?</p>
-            <form class="site-contact-form" data-contact-form>
-              <input type="hidden" name="subject" value="Dotaz na nabídku restaurace" />
-              <label class="contact-form-field">
-                <span>Vaše jméno</span>
-                <input type="text" name="name" autocomplete="name" required />
-              </label>
-              <label class="contact-form-field">
-                <span>E-mail</span>
-                <input type="email" name="email" autocomplete="email" required />
-              </label>
-              <label class="contact-form-field">
-                <span>Vaše zpráva</span>
-                <textarea name="message" rows="4" required></textarea>
-              </label>
-              <button class="button contact-form-submit" type="submit" disabled>Odeslání připravujeme</button>
-            </form>
+            <a class="button" href="contact.html?tema=restaurace">Napište nám <span aria-hidden="true">↗</span></a>
             <div class="menu-owner-note">
             <a class="menu-phone" href="tel:+420603543629">+420 603 543 629</a>
             </div>

@@ -25,10 +25,10 @@
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="brand" href="index.html#top" aria-label="Zámeček Kaliště — úvod">
-          <picture>
-            <source srcset="Images/lightmode-logo.png" media="(prefers-color-scheme: light)" />
-            <img class="brand-logo" src="Logo.png" alt="" />
-          </picture>
+          <span class="brand-logos" aria-hidden="true">
+            <img class="brand-logo brand-logo-dark" src="Images/Logo.png" alt="" />
+            <img class="brand-logo brand-logo-light" src="Images/lightmode-logo.png" alt="" />
+          </span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
           <span class="menu-toggle-lines" aria-hidden="true"></span><span class="sr-only">Otevřít navigaci</span>
@@ -40,7 +40,7 @@
           <a href="photos.html">Fotogalerie</a>
           <a href="menu.html">Jídelní lístek</a>
           <a href="weddings.html">Svatby &amp; akce</a>
-          <a href="index.html#kontakt">Kontakt</a>
+          <a href="contact.html">Kontakt</a>
           <a class="nav-cta" href="reservations.html">Rezervovat <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -53,10 +53,10 @@
               <p class="eyebrow"><span></span> Ubytování na Zámečku</p>
               <h2 class="section-title">Pokoje i samostatné<br /><em>objekty.</em></h2>
             </div>
-            <p class="section-aside">Přehled původní nabídky uvádí 15 pokojů, 41 lůžek a 12 přistýlek. Vyberte typ a prohlédněte si fotografie i podrobnosti.</p>
+            <!-- <p class="section-aside">Přehled původní nabídky uvádí 15 pokojů, 41 lůžek a 12 přistýlek. Vyberte typ a prohlédněte si fotografie i podrobnosti.</p> -->
           </div>
           <div data-accommodation-groups></div>
-          <p class="directory-price-note">Ceny jsou převzaté z původního webu. Aktuální cenu, dostupnost, počet lůžek a podmínky pobytu si prosím potvrďte při poptávce.</p>
+          <!-- <p class="directory-price-note">Ceny jsou převzaté z původního webu. Aktuální cenu, dostupnost, počet lůžek a podmínky pobytu si prosím potvrďte při poptávce.</p> -->
         </div>
       </section>
       <section class="apartment-cta">
@@ -69,22 +69,7 @@
           <div class="apartment-cta-actions">
             <a class="button button-light" href="reservations.html">Rezervovat online <span aria-hidden="true">↗</span></a>
             <a class="cta-phone" href="tel:+420603543629">+420 603 543 629</a>
-            <form class="site-contact-form" data-contact-form>
-              <input type="hidden" name="subject" value="Dotaz na ubytování" />
-              <label class="contact-form-field">
-                <span>Vaše jméno</span>
-                <input type="text" name="name" autocomplete="name" required />
-              </label>
-              <label class="contact-form-field">
-                <span>E-mail</span>
-                <input type="email" name="email" autocomplete="email" required />
-              </label>
-              <label class="contact-form-field">
-                <span>Termín a typ ubytování</span>
-                <textarea name="message" rows="4" required></textarea>
-              </label>
-              <button class="button contact-form-submit" type="submit" disabled>Odeslání připravujeme</button>
-            </form>
+            <a class="button button-light" href="contact.html?tema=ubytovani">Napsat nám <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>

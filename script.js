@@ -29,6 +29,16 @@ document.querySelectorAll("[data-contact-form]").forEach((form) => {
   form.addEventListener("submit", (event) => event.preventDefault());
 });
 
+const contactTopic = document.querySelector('[name="topic"]');
+const requestedTopic = new URLSearchParams(window.location.search).get("tema");
+if (
+  contactTopic instanceof HTMLSelectElement &&
+  requestedTopic &&
+  Array.from(contactTopic.options).some((option) => option.value === requestedTopic)
+) {
+  contactTopic.value = requestedTopic;
+}
+
 const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
 const themeColor = document.querySelector('meta[name="theme-color"]');
 
@@ -243,8 +253,7 @@ if (apartmentPage) {
     const title = escapeHtml(accommodation.title);
     const emphasis = escapeHtml(accommodation.titleEmphasis);
     const highlightedTitle = title.replace(emphasis, `<em>${emphasis}</em>`);
-    const subject = encodeURIComponent(`Rezervace: ${accommodation.title}`);
-    const emailLink = `mailto:nazamecku.provoz@seznam.cz?subject=${subject}`;
+    const contactLink = "contact.html?tema=ubytovani";
     const firstPhoto = accommodation.photos[0];
     const thumbnails = accommodation.photos.map(([src, alt], index) => `
       <button
@@ -309,7 +318,7 @@ if (apartmentPage) {
             <p class="lead">${escapeHtml(accommodation.lead)}</p>
             <p>${escapeHtml(accommodation.description)}</p>
             ${capacityNote}
-            <a class="text-link" href="${emailLink}">Zeptat se na pobyt <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="${contactLink}">Zeptat se na pobyt <span aria-hidden="true">↗</span></a>
           </div>
           <aside class="apartment-facts" aria-label="Informace o ubytování">
             <span class="facts-kicker">Na první pohled</span>
@@ -321,7 +330,7 @@ if (apartmentPage) {
             <strong class="apartment-price">${escapeHtml(accommodation.price)}</strong>
             ${deposit}
             <a class="button apartment-booking" href="reservations.html">Rezervovat online <span aria-hidden="true">↗</span></a>
-            <a class="text-link apartment-email-booking" href="${emailLink}">Nebo poptat termín e-mailem <span aria-hidden="true">↗</span></a>
+            <a class="text-link apartment-email-booking" href="${contactLink}">Nebo poptat termín <span aria-hidden="true">↗</span></a>
             <p class="price-note">Cenu, dostupnost i podmínky pobytu si prosím potvrďte při poptávce.</p>
           </aside>
         </div>
@@ -355,7 +364,7 @@ if (apartmentPage) {
           </div>
           <div class="apartment-cta-actions">
             <a class="button button-light" href="reservations.html">Rezervovat online <span aria-hidden="true">↗</span></a>
-            <a class="cta-email" href="${emailLink}">Nebo nám napište e-mail</a>
+            <a class="cta-email" href="${contactLink}">Nebo nám napište</a>
             <a class="cta-phone" href="tel:+420603543629">+420 603 543 629</a>
           </div>
         </div>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Rezervujte si pobyt na Zámečku Kaliště přes online rezervační systém Previo nebo nám napište e-mail."
+      content="Rezervujte si pobyt na Zámečku Kaliště přes online rezervační systém Previo nebo nám napište přes kontaktní formulář."
     />
     <meta name="theme-color" content="#f7f0e6" />
     <title>Rezervace — Zámeček Kaliště</title>
@@ -24,10 +24,10 @@
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="brand" href="index.html#top" aria-label="Zámeček Kaliště — úvod">
-          <picture>
-            <source srcset="Images/lightmode-logo.png" media="(prefers-color-scheme: light)" />
-            <img class="brand-logo" src="Logo.png" alt="" />
-          </picture>
+          <span class="brand-logos" aria-hidden="true">
+            <img class="brand-logo brand-logo-dark" src="Images/Logo.png" alt="" />
+            <img class="brand-logo brand-logo-light" src="Images/lightmode-logo.png" alt="" />
+          </span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
           <span class="menu-toggle-lines" aria-hidden="true"></span><span class="sr-only">Otevřít navigaci</span>
@@ -39,7 +39,7 @@
           <a href="photos.html">Fotogalerie</a>
           <a href="menu.html">Jídelní lístek</a>
           <a href="weddings.html">Svatby &amp; akce</a>
-          <a href="index.html#kontakt">Kontakt</a>
+          <a href="contact.html">Kontakt</a>
           <a class="nav-cta" href="reservations.html" aria-current="page">Rezervovat <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -50,7 +50,7 @@
           <div class="reservation-heading">
             <p class="eyebrow"><span></span> Rezervace pobytu</p>
             <h1 class="section-title">Naplánujte si pobyt<br /><em>v Posázaví.</em></h1>
-            <p>Vyberte si termín a odešlete rezervaci v našem online systému. Pokud vám více vyhovuje osobní domluva, napište nám e-mail.</p>
+            <p>Vyberte si termín a odešlete rezervaci v našem online systému. Pokud vám více vyhovuje osobní domluva, přejděte na kontaktní formulář.</p>
           </div>
           <div class="reservation-frame-wrap">
             <iframe
@@ -72,22 +72,7 @@
               <h2>Raději nám napíšete?</h2>
               <p>Pošlete nám e-mail s termínem a typem ubytování. Rádi s vámi pobyt domluvíme.</p>
             </div>
-            <form class="site-contact-form reservation-contact-form" data-contact-form>
-              <input type="hidden" name="subject" value="Rezervace pobytu na Zámečku" />
-              <label class="contact-form-field">
-                <span>Vaše jméno</span>
-                <input type="text" name="name" autocomplete="name" required />
-              </label>
-              <label class="contact-form-field">
-                <span>E-mail</span>
-                <input type="email" name="email" autocomplete="email" required />
-              </label>
-              <label class="contact-form-field">
-                <span>Termín a typ ubytování</span>
-                <textarea name="message" rows="4" required></textarea>
-              </label>
-              <button class="button contact-form-submit" type="submit" disabled>Odeslání připravujeme</button>
-            </form>
+            <a class="button" href="contact.html?tema=ubytovani">Napsat nám <span aria-hidden="true">↗</span></a>
           </div>
           <p class="reservation-contact">Nebo nám zavolejte: <a href="tel:+420603543629">+420 603 543 629</a></p>
         </div>

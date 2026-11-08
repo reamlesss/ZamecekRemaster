@@ -25,10 +25,10 @@
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="brand" href="index.html" aria-label="Zámeček Kaliště — úvod">
-          <picture>
-            <source srcset="Images/lightmode-logo.png" media="(prefers-color-scheme: light)" />
-            <img class="brand-logo" src="./Images/Logo.png" alt="" />
-          </picture>
+          <span class="brand-logos" aria-hidden="true">
+            <img class="brand-logo brand-logo-dark" src="Images/Logo.png" alt="" />
+            <img class="brand-logo brand-logo-light" src="Images/lightmode-logo.png" alt="" />
+          </span>
         </a>
 
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
@@ -43,7 +43,7 @@
           <a href="photos.html">Fotogalerie</a>
           <a href="menu.html">Jídelní lístek</a>
           <a href="weddings.html">Svatby &amp; akce</a>
-          <a href="index.html#kontakt">Kontakt</a>
+          <a href="contact.html">Kontakt</a>
           <a class="nav-cta" href="reservations.html">Rezervovat</a>
         </nav>
       </div>
@@ -238,7 +238,7 @@
               </span>
               <h3>Restaurace<br />&amp; vinárna</h3>
               <p>Poctivá kuchyně, posezení u sklenky a chuť zůstat ještě na jeden chod.</p>
-              <a href="mailto:nazamecku.provoz@seznam.cz?subject=Restaurace%20na%20Z%C3%A1me%C4%8Dku" aria-label="Informace o restauraci a vinárně">Více o restauraci <span aria-hidden="true">↗</span></a>
+              <a href="contact.html?tema=restaurace" aria-label="Informace o restauraci a vinárně">Více o restauraci <span aria-hidden="true">↗</span></a>
             </article>
             <article class="experience-card" id="svatby">
               <span class="experience-number">02 / 04</span>
@@ -256,7 +256,7 @@
               </span>
               <h3>Setkání<br />&amp; školení</h3>
               <p>Klidné zázemí pro porady, školení i oslavy. Vinárna pohodlně hostí až 20 osob.</p>
-              <a href="mailto:nazamecku.provoz@seznam.cz?subject=Firemn%C3%AD%20akce%20na%20Z%C3%A1me%C4%8Dku" aria-label="Informace o firemních akcích a školeních">Připravit setkání <span aria-hidden="true">↗</span></a>
+              <a href="contact.html?tema=firemni-akce" aria-label="Informace o firemních akcích a školeních">Připravit setkání <span aria-hidden="true">↗</span></a>
             </article>
             <article class="experience-card">
               <span class="experience-number">04 / 04</span>
@@ -265,7 +265,7 @@
               </span>
               <h3>Relax<br />&amp; odpočinek</h3>
               <p>Zpomalte, dopřejte si chvíli pro sebe a objevujte krásy okolní přírody.</p>
-              <a href="mailto:nazamecku.provoz@seznam.cz?subject=Relaxacni%20pobyt" aria-label="Informace o relaxačních pobytech">Objevovat možnosti <span aria-hidden="true">↗</span></a>
+              <a href="contact.html?tema=ubytovani" aria-label="Informace o relaxačních pobytech">Objevovat možnosti <span aria-hidden="true">↗</span></a>
             </article>
           </div>
         </div>
@@ -297,7 +297,7 @@
             <p>V restauraci připravujeme také steakové speciality na kamenném grilu. Pro menší společnost je tu zámecká vinárna až pro 20 osob.</p>
             <div class="dining-time"><span class="time-icon" aria-hidden="true">◷</span><span><strong>Snídaně pro ubytované hosty</strong><br />Formou rautu, 8:00–9:30</span></div>
             <a class="text-link" href="menu.html">Prohlédnout jídelní lístek <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="mailto:nazamecku.provoz@seznam.cz?subject=Dotaz%20na%20restauraci">Zeptat se na nabídku <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="contact.html?tema=restaurace">Zeptat se na nabídku <span aria-hidden="true">↗</span></a>
           </div>
           <div class="dining-photos">
             <img class="dining-main-photo" src="https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200000003-1a87f1b861/restaurace%20z%C3%A1me%C4%8Dek.jpg" alt="Interiér zámecké restaurace" loading="lazy" />
@@ -346,21 +346,7 @@
             <a class="contact-phone" href="tel:+420603814590">+420 603 814 590</a>
             <span class="contact-rule"></span>
             <span class="contact-card-label">Napište nám</span>
-            <form class="site-contact-form" data-contact-form>
-              <label class="contact-form-field">
-                <span>Vaše jméno</span>
-                <input type="text" name="name" autocomplete="name" required />
-              </label>
-              <label class="contact-form-field">
-                <span>E-mail</span>
-                <input type="email" name="email" autocomplete="email" required />
-              </label>
-              <label class="contact-form-field">
-                <span>S čím vám můžeme pomoci?</span>
-                <textarea name="message" rows="4" required></textarea>
-              </label>
-              <button class="button contact-form-submit" type="submit" disabled>Odeslání připravujeme</button>
-            </form>
+            <a class="button button-light" href="contact.html">Přejít na kontaktní formulář <span aria-hidden="true">↗</span></a>
             <a class="contact-email" href="mailto:nazamecku.provoz@seznam.cz">nazamecku.provoz@seznam.cz</a>
           </div>
         </div>
