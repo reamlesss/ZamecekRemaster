@@ -25,7 +25,10 @@
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="brand" href="index.html" aria-label="Zámeček Kaliště — úvod">
-          <img class="brand-logo" src="./Images/Logo.png" alt="" />
+          <picture>
+            <source srcset="Images/lightmode-logo.png" media="(prefers-color-scheme: light)" />
+            <img class="brand-logo" src="./Images/Logo.png" alt="" />
+          </picture>
         </a>
 
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
@@ -343,6 +346,21 @@
             <a class="contact-phone" href="tel:+420603814590">+420 603 814 590</a>
             <span class="contact-rule"></span>
             <span class="contact-card-label">Napište nám</span>
+            <form class="site-contact-form" data-contact-form>
+              <label class="contact-form-field">
+                <span>Vaše jméno</span>
+                <input type="text" name="name" autocomplete="name" required />
+              </label>
+              <label class="contact-form-field">
+                <span>E-mail</span>
+                <input type="email" name="email" autocomplete="email" required />
+              </label>
+              <label class="contact-form-field">
+                <span>S čím vám můžeme pomoci?</span>
+                <textarea name="message" rows="4" required></textarea>
+              </label>
+              <button class="button contact-form-submit" type="submit" disabled>Odeslání připravujeme</button>
+            </form>
             <a class="contact-email" href="mailto:nazamecku.provoz@seznam.cz">nazamecku.provoz@seznam.cz</a>
           </div>
         </div>
@@ -352,10 +370,7 @@
     <footer class="site-footer">
       <div class="footer-inner page-width">
         <a class="brand footer-brand" href="index.html#top" aria-label="Zámeček Kaliště — zpět nahoru">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 42 48" fill="none"><path d="M21 2 39 9v13c0 11-7 19-18 24C10 41 3 33 3 22V9L21 2Z" /><path d="M11 30V19l5 4v-8l5 5v-9l5 9 5-4v14H11Z" /><path d="M18 30v-6h6v6M8 35h26" /></svg>
-          </span>
-          <span class="brand-copy"><span class="brand-name">Zámeček Kaliště</span><span class="brand-place">Poddubí v Posázaví</span></span>
+          <span class="brand-name">Zámeček Kaliště</span>
         </a>
         <p>Pro chvíle, na které se nezapomíná.</p>
         <a class="back-top" href="#top">Zpět nahoru <span aria-hidden="true">↑</span></a>

@@ -1,6 +1,6 @@
 {
-    "editor.cursorStyle": "block",
-    "workbench.colorTheme": "Catppuccin Noir",
+    "editor.cursorStyle": "line",
+    "workbench.colorTheme": "Lotus Dark",
     "workbench.colorCustomizations": {
         "terminal.background": "#00000000"
     }
