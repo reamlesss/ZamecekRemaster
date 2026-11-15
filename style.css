@@ -84,6 +84,7 @@
   --sage: #d1b89a;         /* light accent */
   --clay: #a66d48;         /* main accent */
   --line: rgba(74, 49, 32, 0.16);
+  --control-radius: 8px;
 
   /* Typography */
   --serif: Garamond, "Times New Roman", serif;
@@ -112,9 +113,7 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(ellipse at 12% 30%, rgba(211, 190, 159, 0.12), transparent 28%),
-    var(--paper);
+  background: var(--paper);
   color: var(--ink);
   font-size: 15px;
   line-height: 1.7;
@@ -265,13 +264,37 @@ button {
   justify-content: center;
   gap: 24px;
   padding: 0 23px;
-  border-radius: 5px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  box-shadow: 0 5px 16px rgba(65, 43, 27, 0.08);
+  cursor: pointer;
   font-size: 12px;
   font-weight: 600;
   transition:
     background 180ms var(--ease-out),
     color 180ms var(--ease-out),
-    border-color 180ms var(--ease-out);
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.button:hover:not(:disabled) {
+  box-shadow: 0 9px 22px rgba(65, 43, 27, 0.14);
+  transform: translateY(-2px);
+}
+
+.button:active:not(:disabled) {
+  box-shadow: 0 3px 9px rgba(65, 43, 27, 0.12);
+  transform: translateY(0);
+}
+
+.button:focus-visible,
+.nav-cta:focus-visible,
+.menu-toggle:focus-visible,
+.owner-add-item:focus-visible,
+.owner-delete-button:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
 }
 
 .button-light {
@@ -288,6 +311,7 @@ button {
   min-height: 50px;
   border: 1px solid rgba(255, 255, 255, 0.48);
   color: white;
+  box-shadow: none;
 }
 
 .button-outline-light:hover {
@@ -622,6 +646,83 @@ button {
   transform-origin: left;
 }
 
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  transition: color 180ms ease;
+}
+
+.nav-dropdown-toggle > span {
+  font-size: 11px;
+  line-height: 1;
+  transition: color 180ms ease;
+}
+
+.nav-dropdown-toggle:hover,
+.nav-dropdown-toggle[aria-expanded="true"],
+.nav-dropdown.is-current .nav-dropdown-toggle {
+  color: var(--clay);
+}
+
+.nav-dropdown-toggle:focus-visible,
+.nav-dropdown-menu a:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  z-index: 12;
+  top: 100%;
+  left: -16px;
+  display: none;
+  width: 205px;
+  margin: 0;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 14px 28px rgba(28, 38, 30, 0.14);
+  list-style: none;
+}
+
+.nav-dropdown.is-open .nav-dropdown-menu {
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .nav-dropdown:focus-within .nav-dropdown-menu {
+    display: block;
+  }
+}
+
+.nav-dropdown-menu a {
+  display: block;
+  padding: 10px 11px;
+  border-radius: 5px;
+  color: var(--ink);
+  font-size: 11px;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a[aria-current="page"] {
+  background: var(--paper-deep);
+  color: var(--clay);
+}
+
 /* Call-to-action button in the nav */
 .nav-cta {
   display: inline-flex;
@@ -629,14 +730,27 @@ button {
   align-items: center;
   gap: 18px;
   padding: 0 19px;
-  border-radius: 5px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
   background: var(--forest);
   color: white;
-  transition: background 180ms var(--ease-out);
+  box-shadow: 0 5px 16px rgba(65, 43, 27, 0.08);
+  transition:
+    background 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
 }
 
 .nav-cta:hover {
   background: var(--clay);
+  box-shadow: 0 9px 22px rgba(65, 43, 27, 0.14);
+  transform: translateY(-2px);
+}
+
+.nav-cta:active {
+  box-shadow: 0 3px 9px rgba(65, 43, 27, 0.12);
+  transform: translateY(0);
 }
 
 /* Hamburger button (visible only on small screens, see section 24) */
@@ -679,6 +793,50 @@ button {
   /* border-radius: inherit; */
 }
 
+.hero:not(.wedding-page-hero) .hero-image {
+  opacity: 0;
+  animation: none;
+  transition: opacity 1.2s ease;
+}
+
+.hero:not(.wedding-page-hero) .hero-image.is-active {
+  opacity: 1;
+}
+
+.hero-carousel-controls {
+  position: absolute;
+  z-index: 2;
+  right: max(28px, calc((100% - var(--page-width)) / 2));
+  bottom: 30px;
+  display: flex;
+  gap: 9px;
+}
+
+.hero-carousel-controls button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: rgba(32, 22, 16, 0.45);
+  color: white;
+  cursor: pointer;
+  font-size: 19px;
+  line-height: 1;
+  transition: background 200ms ease, border-color 200ms ease;
+  place-items: center;
+}
+
+.hero-carousel-controls button:hover {
+  border-color: white;
+  background: rgba(32, 22, 16, 0.78);
+}
+
+.hero-carousel-controls button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
 /* Dark gradient so the text stays readable */
 .hero-shade {
   border-radius: inherit;
@@ -701,8 +859,12 @@ button {
 
 /* Keep homepage copy on the left so more of the hero image remains visible. */
 .hero:not(.wedding-page-hero) .hero-content {
-  align-items: flex-start;
-  text-align: left;
+  align-items: center;
+  text-align: center;
+}
+
+.hero:not(.wedding-page-hero) .hero-content .eyebrow {
+  justify-content: center;
 }
 
 .hero-content .eyebrow {
@@ -711,6 +873,13 @@ button {
 
 .hero h1 {
   animation: rise-in 800ms 220ms both;
+}
+
+.hero:not(.wedding-page-hero) h1 {
+  font-size: clamp(68px, 9vw, 112px);
+  line-height: 0.92;
+  /* text-shadow: 0 3px 16px rgba(0, 0, 0, 0.62), 0 1px 3px rgba(0, 0, 0, 0.8); */
+  text-shadow: 0px 0px 30px rgba(0, 0, 0, 0.586);
 }
 
 .hero-intro {
@@ -723,8 +892,8 @@ button {
 }
 
 .hero:not(.wedding-page-hero) .hero-intro {
-  margin-right: 0;
-  margin-left: 0;
+  margin-right: auto;
+  margin-left: auto;
 }
 
 .hero-actions {
@@ -736,7 +905,7 @@ button {
 }
 
 .hero:not(.wedding-page-hero) .hero-actions {
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .hero-phone {
@@ -1338,9 +1507,7 @@ button {
 /* ---- Contact band ------------------------------------------------------------- */
 
 .wedding-page-contact {
-  background:
-    radial-gradient(ellipse at 13% 100%, rgba(177, 137, 99, 0.17), transparent 35%),
-    var(--forest);
+  background: var(--forest);
   color: white;
 }
 
@@ -1483,11 +1650,247 @@ button {
    13. OPENING HOURS
    ========================================================================== */
 
+.news {
+  background: var(--paper);
+}
+
+.news-heading {
+  margin-bottom: 38px;
+}
+
+.news-heading .section-title em {
+  color: var(--clay);
+}
+
+.news-event-card {
+  display: grid;
+  max-width: 1000px;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid rgba(74, 49, 32, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 249, 239, 0.48);
+  box-shadow: 0 8px 24px rgba(65, 43, 27, 0.05);
+  transition: background 250ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+
+.news-event-card:hover {
+  background: #fff8ed;
+  box-shadow: 0 16px 32px rgba(65, 43, 27, 0.11);
+  transform: translateY(-4px);
+}
+
+.news-event-poster {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #38271e;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.news-event-poster:focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: -3px;
+}
+
+.news-event-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 365px;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 450ms var(--ease-out);
+}
+
+.news-event-poster:hover img {
+  transform: scale(1.025);
+}
+
+.news-event-content {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(26px, 5vw, 52px);
+}
+
+.news-event-kicker {
+  margin: 0;
+  color: var(--clay);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.news-event-content h3 {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.news-event-content h3 em {
+  color: var(--clay);
+  font-weight: 400;
+}
+
+.news-event-intro {
+  max-width: 440px;
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.news-event-details {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.65;
+  list-style: none;
+}
+
+.news-event-details li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.news-event-details li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--clay);
+  content: "✦";
+}
+
+.news-event-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+  margin-top: 26px;
+}
+
+.news-event-button {
+  min-height: 46px;
+  background: var(--forest);
+  color: white;
+}
+
+.news-event-button:hover {
+  background: var(--clay);
+}
+
+.news-event-reservation {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.news-event-reservation a {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.news-event-reservation a:hover {
+  color: var(--clay);
+}
+
+.news-poster-dialog {
+  width: min(92vw, 650px);
+  max-width: none;
+  max-height: 94vh;
+  margin: auto;
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid rgba(74, 49, 32, 0.16);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+
+.news-poster-dialog::backdrop {
+  background: rgba(22, 15, 11, 0.74);
+  backdrop-filter: blur(4px);
+}
+
+.news-poster-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.news-poster-dialog-header h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.news-poster-dialog-close {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+  place-items: center;
+}
+
+.news-poster-dialog-close:hover {
+  border-color: var(--clay);
+  background: var(--clay);
+  color: white;
+}
+
+.news-poster-dialog-close:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+.news-poster-dialog-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(94vh - 130px);
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.news-poster-download {
+  display: flex;
+  width: fit-content;
+  margin: 16px auto 0;
+}
+
 .opening-hours {
   position: relative;
-  background:
-    radial-gradient(ellipse at 50% 0, rgba(211, 184, 154, 0.16), transparent 55%),
-    var(--paper);
+  background: var(--paper-deep);
 }
 
 .opening-hours-heading {
@@ -1501,21 +1904,17 @@ button {
 .opening-hours-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: clamp(36px, 6vw, 82px);
   max-width: 1050px;
   margin-inline: auto;
 }
 
 .opening-hours-card {
-  padding: 27px 30px 22px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: rgba(255, 251, 245, 0.72);
-  box-shadow: 0 14px 36px rgba(57, 41, 31, 0.045);
+  padding: 0;
 }
 
 .opening-hours-card-seasonal {
-  border-top: 2px solid var(--clay);
+  border: 0;
 }
 
 .opening-hours-card-header {
@@ -1523,8 +1922,8 @@ button {
   align-items: flex-start;
   justify-content: space-between;
   gap: 15px;
-  margin-bottom: 16px;
-  padding-bottom: 15px;
+  margin-bottom: 17px;
+  padding-bottom: 17px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1532,7 +1931,7 @@ button {
   margin: 0;
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 27px;
+  font-size: 32px;
   font-weight: 400;
   letter-spacing: -0.02em;
 }
@@ -1540,7 +1939,7 @@ button {
 .opening-hours-season {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1561,9 +1960,9 @@ button {
   align-items: baseline;
   justify-content: space-between;
   gap: 20px;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(74, 49, 32, 0.08);
-  font-size: 11px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
 }
 
 .opening-hours-list > div:last-child {
@@ -1584,7 +1983,7 @@ button {
 
 .opening-hours-list dd.is-closed {
   color: var(--muted);
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .opening-hours-note {
@@ -1665,9 +2064,7 @@ button {
 .contact {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 12% 100%, rgba(187, 145, 105, 0.2), transparent 38%),
-    #634733;
+  background: #634733;
   color: white;
 }
 
@@ -1852,9 +2249,7 @@ button {
 
 .contact-page {
   min-height: calc(100vh - 150px);
-  background:
-    radial-gradient(ellipse at 10% 12%, rgba(176, 132, 94, 0.12), transparent 34%),
-    var(--paper);
+  background: var(--paper);
 }
 
 .contact-page-grid {
@@ -2414,9 +2809,7 @@ button {
 
 .apartment-cta {
   padding-block: 88px;
-  background:
-    radial-gradient(ellipse at 12% 100%, rgba(187, 145, 105, 0.2), transparent 38%),
-    #634733;
+  background: #634733;
   color: white;
 }
 
@@ -2484,9 +2877,7 @@ button {
    ========================================================================== */
 
 .reservation-page {
-  background:
-    radial-gradient(ellipse at 88% 18%, rgba(176, 132, 94, 0.11), transparent 30%),
-    var(--paper);
+  background: var(--paper);
 }
 
 .reservation-section {
@@ -2603,9 +2994,7 @@ button {
    ========================================================================== */
 
 .restaurant-menu-page {
-  background:
-    radial-gradient(ellipse at 10% 20%, rgba(177, 137, 99, 0.11), transparent 25%),
-    var(--paper);
+  background: var(--paper);
 }
 
 .restaurant-menu-section {
@@ -2636,6 +3025,40 @@ button {
   color: #78695d;
   font-size: 13px;
   line-height: 1.8;
+}
+
+.menu-type-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: -16px auto 30px;
+}
+
+.menu-type-nav a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 17px;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.menu-type-nav a:hover,
+.menu-type-nav a[aria-current="page"] {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: white;
+}
+
+.menu-type-nav a:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
 }
 
 .menu-restaurant-facts {
@@ -2763,6 +3186,62 @@ button {
   font-family: var(--serif);
   font-size: 16px;
   font-weight: 500;
+}
+
+.menu-item-prices {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px 12px;
+}
+
+.menu-sections[data-menu-type="drinks"] .menu-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 15px;
+}
+
+.menu-sections[data-menu-type="drinks"] .menu-item-prices {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 82px;
+  gap: 3px;
+}
+
+.menu-sections[data-menu-type="drinks"] .menu-item-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.menu-sections[data-menu-type="drinks"] .menu-item-price small,
+.menu-sections[data-menu-type="drinks"] .menu-item-price strong {
+  text-align: left;
+}
+
+.menu-item-price small,
+.menu-item-price strong {
+  display: block;
+  text-align: right;
+}
+
+.menu-item-price small {
+  margin-bottom: 2px;
+  color: #806e5f;
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.menu-sections[data-menu-type="drinks"] .menu-item-price small {
+  margin-bottom: 0;
+}
+
+.menu-item-price strong {
+  font: inherit;
   white-space: nowrap;
 }
 
@@ -2985,7 +3464,8 @@ button {
 }
 
 .owner-field input,
-.owner-field textarea {
+.owner-field textarea,
+.owner-field select {
   width: 100%;
   min-height: 43px;
   padding: 11px 12px;
@@ -3001,7 +3481,8 @@ button {
 }
 
 .owner-field input:focus,
-.owner-field textarea:focus {
+.owner-field textarea:focus,
+.owner-field select:focus {
   border-color: var(--clay);
   outline: 2px solid rgba(171, 126, 88, 0.18);
 }
@@ -3077,6 +3558,12 @@ button {
   background: var(--paper-deep);
 }
 
+.owner-price-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
 .owner-item-heading {
   margin-bottom: 3px;
   color: var(--ink);
@@ -3089,18 +3576,25 @@ button {
 .owner-delete-button {
   padding: 8px 11px;
   border: 1px solid rgba(74, 49, 32, 0.17);
+  border-radius: var(--control-radius);
   background: transparent;
   color: #806e5f;
   cursor: pointer;
   font: inherit;
   font-size: 9px;
-  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+  transition:
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    background 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
 }
 
 .owner-add-item:hover,
 .owner-delete-button:hover {
   border-color: var(--clay);
+  background: rgba(209, 184, 154, 0.12);
   color: var(--clay);
+  transform: translateY(-1px);
 }
 
 .owner-add-item {
@@ -3330,6 +3824,53 @@ button {
   font-size: 11px;
   line-height: 1.8;
   text-align: center;
+}
+
+.rental-page {
+  min-height: calc(100vh - 156px);
+  background: var(--paper);
+}
+
+.rental-page-heading {
+  max-width: 720px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.rental-page-heading .eyebrow {
+  justify-content: center;
+}
+
+.rental-page-heading .section-title {
+  font-size: clamp(43px, 6vw, 68px);
+}
+
+.rental-page-heading .section-title em {
+  color: var(--clay);
+}
+
+.rental-page-heading > p:not(.eyebrow) {
+  max-width: 610px;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.rental-poster {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 20px 55px rgba(56, 39, 30, 0.12);
+}
+
+.rental-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 
@@ -3633,7 +4174,7 @@ button {
     font-size: 11px;
   }
 
-  .primary-nav > a:nth-child(3) {
+  .primary-nav > a:nth-child(4) {
     display: none;
   }
 
@@ -3707,6 +4248,14 @@ button {
     padding-block: 83px;
   }
 
+  .rental-page-heading {
+    margin-bottom: 30px;
+  }
+
+  .rental-poster {
+    width: min(100%, 480px);
+  }
+
   .page-width {
     width: calc(100% - 44px);
   }
@@ -3750,9 +4299,16 @@ button {
     height: 42px;
     padding: 0;
     border: 1px solid var(--line);
+    border-radius: var(--control-radius);
     background: transparent;
     cursor: pointer;
+    transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out);
     place-items: center;
+  }
+
+  .menu-toggle:hover {
+    border-color: var(--clay);
+    background: rgba(209, 184, 154, 0.12);
   }
 
   .menu-toggle-lines,
@@ -3813,6 +4369,10 @@ button {
     font-size: 13px;
   }
 
+  .primary-nav > a:nth-child(4) {
+    display: block;
+  }
+
   .primary-nav.is-open {
     display: flex;
     flex-direction: column;
@@ -3821,6 +4381,34 @@ button {
   .primary-nav > a:not(.nav-cta) {
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
+  }
+
+  .nav-dropdown {
+    width: 100%;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-dropdown-toggle {
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 0;
+    text-align: left;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    width: auto;
+    margin: 0 0 9px;
+    padding: 0 0 0 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .nav-dropdown-menu a {
+    padding: 10px 12px;
+    font-size: 12px;
   }
 
   .primary-nav > a:not(.nav-cta)::after {
@@ -3847,8 +4435,22 @@ button {
       linear-gradient(0deg, rgba(47, 33, 24, 0.32), transparent 48%);
   }
 
+  .hero-carousel-controls {
+    right: 22px;
+    bottom: 21px;
+  }
+
+  .hero-carousel-controls button {
+    width: 40px;
+    height: 40px;
+  }
+
   .hero h1 {
     font-size: clamp(49px, 11vw, 73px);
+  }
+
+  .hero:not(.wedding-page-hero) h1 {
+    font-size: clamp(58px, 14vw, 88px);
   }
 
   .hero-intro {
@@ -3933,19 +4535,57 @@ button {
   /* -- Opening hours -- */
   .opening-hours-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 38px;
   }
 
   .opening-hours-card {
-    padding: 21px 20px 17px;
+    padding: 0;
   }
 
   .opening-hours-card h3 {
-    font-size: 25px;
+    font-size: 29px;
+  }
+
+  .opening-hours-list > div {
+    font-size: 14px;
+  }
+
+  .menu-item-prices {
+    gap: 4px 8px;
+  }
+
+  .owner-price-pair {
+    gap: 8px;
   }
 
   .opening-hours-heading {
     margin-bottom: 28px;
+  }
+
+  .news-event-card {
+    grid-template-columns: 1fr;
+  }
+
+  .news-event-poster {
+    width: min(100%, 360px);
+    min-height: 0;
+    margin-inline: auto;
+  }
+
+  .news-event-poster img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 595 / 842;
+  }
+
+  .news-event-content {
+    padding: 27px 22px 30px;
+  }
+
+  .news-event-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
   }
 
   .opening-hours-note {
@@ -4047,6 +4687,11 @@ button {
 
   .wedding-copy .section-title {
     font-size: clamp(43px, 10vw, 58px);
+  }
+
+  .menu-type-nav {
+    flex-wrap: wrap;
+    margin-top: -7px;
   }
 
   .wedding-number {
@@ -4561,6 +5206,14 @@ button {
   .hero-actions {
     animation: none;
   }
+
+  .hero:not(.wedding-page-hero) .hero-image {
+    transition: none;
+  }
+
+  .hero-carousel-controls button {
+    transition: none;
+  }
 }
 
 
@@ -4588,9 +5241,7 @@ button {
   }
 
   body {
-    background:
-      radial-gradient(ellipse at 12% 30%, rgba(135, 91, 57, 0.11), transparent 28%),
-      var(--paper);
+    background: var(--paper);
   }
 
   ::selection {
@@ -4616,22 +5267,23 @@ button {
   }
 
   .nav-cta {
-    
     color: #fff8ef;
-     /* background: var(--forest); */
-     background:transparent !important;
-     border: 1px solid white;
-     
-    
+    border-color: rgba(231, 207, 183, 0.18);
+    background: var(--forest);
   }
 
   .nav-cta:hover {
-    background: var(--clay) !important;
-
+    border-color: var(--clay);
+    background: var(--clay);
   }
 
   .menu-toggle {
     border-color: rgba(231, 207, 183, 0.24);
+  }
+
+  .menu-toggle:hover {
+    border-color: var(--clay);
+    background: rgba(255, 241, 224, 0.06);
   }
 
   .menu-toggle-lines,
@@ -4656,12 +5308,13 @@ button {
   .button-light {
     background: #eadccb;
     color: #38271e;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.16);
   }
 
   .button-light:hover {
     background: #d8b895;
     color: #291b13;
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.24);
   }
 
   .button-outline-light {
@@ -4688,6 +5341,24 @@ button {
     border-color: #d39a70;
     background: #d39a70;
     color: #211813;
+  }
+
+  .button:hover:not(:disabled),
+  .nav-cta:hover {
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.24);
+  }
+
+  .button:active:not(:disabled),
+  .nav-cta:active {
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.2);
+  }
+
+  .button-outline-light {
+    box-shadow: none;
+  }
+
+  .button-outline-light:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
   }
 
   /* Body copy colour shared by several sections */
@@ -4793,6 +5464,19 @@ button {
     color: #f0e4d6;
   }
 
+  .owner-add-item,
+  .owner-delete-button {
+    border-color: rgba(231, 207, 183, 0.18);
+    color: #c4b09d;
+  }
+
+  .owner-add-item:hover,
+  .owner-delete-button:hover {
+    border-color: var(--clay);
+    background: rgba(255, 241, 224, 0.06);
+    color: #dda77e;
+  }
+
   .site-contact-form {
     border-color: rgba(231, 207, 183, 0.16);
     background: rgba(255, 241, 224, 0.035);
@@ -4888,9 +5572,7 @@ button {
   }
 
   .wedding-page-contact {
-    background:
-      radial-gradient(ellipse at 13% 100%, rgba(177, 137, 99, 0.12), transparent 35%),
-      #302117;
+    background: #302117;
   }
 
   /* ---- Dining ---- */
@@ -4903,18 +5585,67 @@ button {
     color: #c4b09d;
   }
 
+  /* ---- News and events ---- */
+
+  .news-event-card {
+    border-color: rgba(231, 207, 183, 0.16);
+    background: rgba(255, 241, 224, 0.035);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .news-event-card:hover {
+    background: #39291f;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
+  }
+
+  .news-event-poster {
+    background: #211813;
+  }
+
+  .news-event-content h3,
+  .news-event-details {
+    color: #f0e4d6;
+  }
+
+  .news-event-intro,
+  .news-event-reservation {
+    color: #c4b09d;
+  }
+
+  .news-event-reservation a {
+    color: #f0e4d6;
+  }
+
+  .news-event-button {
+    background: var(--forest);
+    color: #fff8ef;
+  }
+
+  .news-event-button:hover {
+    background: var(--clay);
+  }
+
+  .news-poster-dialog {
+    border-color: rgba(231, 207, 183, 0.16);
+    background: #30231b;
+    color: #f0e4d6;
+  }
+
+  .news-poster-dialog-close {
+    border-color: rgba(231, 207, 183, 0.2);
+    color: #f0e4d6;
+  }
+
   /* ---- Opening hours ---- */
 
   .opening-hours {
-    background:
-      radial-gradient(ellipse at 50% 0, rgba(135, 91, 57, 0.12), transparent 55%),
-      var(--paper);
+    background: var(--paper-deep);
   }
 
   .opening-hours-card {
-    border-color: rgba(231, 207, 183, 0.15);
-    background: rgba(48, 35, 27, 0.78);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .opening-hours-card-header,
@@ -4945,9 +5676,7 @@ button {
   /* ---- Contact ---- */
 
   .contact {
-    background:
-      radial-gradient(ellipse at 12% 100%, rgba(173, 120, 80, 0.17), transparent 38%),
-      #38271e;
+    background: #38271e;
   }
 
   .contact-card {
@@ -5071,9 +5800,7 @@ button {
   }
 
   .apartment-cta {
-    background:
-      radial-gradient(ellipse at 12% 100%, rgba(173, 120, 80, 0.17), transparent 38%),
-      #38271e;
+    background: #38271e;
   }
 
   /* ---- Reservation page ---- */
@@ -5181,9 +5908,11 @@ button {
   }
 
   .owner-field input,
-  .owner-field textarea {
+  .owner-field textarea,
+  .owner-field select {
     border-color: rgba(231, 207, 183, 0.16);
     background: #211813;
+    color: #f0e4d6;
   }
 
   .owner-editor-heading code,

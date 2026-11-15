@@ -17,6 +17,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="site-nav.js" defer></script>
     <script src="accommodation-data.js" defer></script>
     <script src="script.js" defer></script>
   </head>
@@ -33,16 +34,7 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
           <span class="menu-toggle-lines" aria-hidden="true"></span><span class="sr-only">Otevřít navigaci</span>
         </button>
-        <nav class="primary-nav" id="primary-nav" aria-label="Hlavní navigace">
-          <a href="index.html">Zámeček</a>
-          <a href="accommodations.html" aria-current="page">Ubytování</a>
-          <a href="index.html#zazitky">Zážitky</a>
-          <a href="photos.html">Fotogalerie</a>
-          <a href="menu.html">Jídelní lístek</a>
-          <a href="weddings.html">Svatby &amp; akce</a>
-          <a href="contact.html">Kontakt</a>
-          <a class="nav-cta" href="reservations.html">Rezervovat <span aria-hidden="true">↗</span></a>
-        </nav>
+        <nav class="primary-nav" id="primary-nav" aria-label="Hlavní navigace" data-site-nav></nav>
       </div>
     </header>
     <main id="main">

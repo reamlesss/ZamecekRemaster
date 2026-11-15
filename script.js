@@ -10,16 +10,46 @@ function setMenuOpen(open) {
   primaryNav.classList.toggle("is-open", open);
 }
 
+function closeNavDropdowns(except = null) {
+  primaryNav?.querySelectorAll(".nav-dropdown.is-open").forEach((dropdown) => {
+    if (dropdown === except) return;
+    dropdown.classList.remove("is-open");
+    dropdown.querySelector(".nav-dropdown-toggle")?.setAttribute("aria-expanded", "false");
+  });
+}
+
 menuToggle?.addEventListener("click", () => {
   setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
 });
 
+primaryNav?.querySelectorAll(".nav-dropdown-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    const dropdown = button.closest(".nav-dropdown");
+    const open = button.getAttribute("aria-expanded") !== "true";
+    closeNavDropdowns(dropdown);
+    button.setAttribute("aria-expanded", String(open));
+    dropdown?.classList.toggle("is-open", open);
+  });
+});
+
 primaryNav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setMenuOpen(false));
+  link.addEventListener("click", () => {
+    closeNavDropdowns();
+    setMenuOpen(false);
+  });
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") setMenuOpen(false);
+  if (event.key === "Escape") {
+    closeNavDropdowns();
+    setMenuOpen(false);
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (event.target instanceof Node && !primaryNav?.contains(event.target)) {
+    closeNavDropdowns();
+  }
 });
 
 const year = document.querySelector("[data-current-year]");
@@ -29,6 +59,21 @@ document.querySelectorAll("[data-contact-form]").forEach((form) => {
   form.addEventListener("submit", (event) => event.preventDefault());
 });
 
+const eventPosterDialog = document.querySelector("[data-event-poster-dialog]");
+if (eventPosterDialog instanceof HTMLDialogElement) {
+  document.querySelectorAll("[data-open-event-poster]").forEach((button) => {
+    button.addEventListener("click", () => eventPosterDialog.showModal());
+  });
+
+  eventPosterDialog.querySelector("[data-close-event-poster]")?.addEventListener("click", () => {
+    eventPosterDialog.close();
+  });
+
+  eventPosterDialog.addEventListener("click", (event) => {
+    if (event.target === eventPosterDialog) eventPosterDialog.close();
+  });
+}
+
 const contactTopic = document.querySelector('[name="topic"]');
 const requestedTopic = new URLSearchParams(window.location.search).get("tema");
 if (
@@ -37,6 +82,82 @@ if (
   Array.from(contactTopic.options).some((option) => option.value === requestedTopic)
 ) {
   contactTopic.value = requestedTopic;
+}
+
+const homeHero = document.querySelector("[data-home-hero]");
+
+if (homeHero) {
+  const heroImages = [...homeHero.querySelectorAll(".hero-image")];
+  const heroSlides = [
+    {
+      src: "https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200000000-4188a42862/exter_3.jpg",
+      alt: "Zámeček Kaliště zasazený do zeleně Posázaví",
+    },
+    {
+      src: "https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200000003-1a87f1b861/restaurace%20z%C3%A1me%C4%8Dek.jpg",
+      alt: "Interiér zámecké restaurace",
+    },
+    {
+      src: "https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200013177-8bc228bc24/dvouluzko-tv-01.jpg",
+      alt: "Ložnice v rekreačním objektu",
+    },
+    {
+      src: "https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200000357-bd7fbbe7a0/vinarna_4.jpg",
+      alt: "Útulné posezení v zámecké vinárně",
+    },
+  ];
+  let activeImage = heroImages.find((image) => image.classList.contains("is-active"));
+  let currentSlide = 0;
+  let rotationTimer;
+  let loadRequest = 0;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (activeImage && heroImages.length === 2) {
+    function scheduleRotation() {
+      window.clearTimeout(rotationTimer);
+      if (reduceMotion.matches) return;
+      rotationTimer = window.setTimeout(() => showSlide(currentSlide + 1), 10000);
+    }
+
+    function showSlide(index) {
+      const requestedSlide = (index + heroSlides.length) % heroSlides.length;
+      if (requestedSlide === currentSlide) return;
+      const requestId = ++loadRequest;
+      const slide = heroSlides[requestedSlide];
+      const nextImage = heroImages.find((image) => image !== activeImage);
+      if (!nextImage) return;
+
+      const preload = new Image();
+      preload.onload = () => {
+        if (requestId !== loadRequest) return;
+        nextImage.src = slide.src;
+        nextImage.alt = slide.alt;
+        nextImage.removeAttribute("aria-hidden");
+        nextImage.classList.add("is-active");
+        activeImage.setAttribute("aria-hidden", "true");
+        activeImage.alt = "";
+        activeImage.classList.remove("is-active");
+        activeImage = nextImage;
+        currentSlide = requestedSlide;
+        scheduleRotation();
+      };
+      preload.onerror = () => {
+        if (requestId !== loadRequest) return;
+        console.error("Could not load a homepage hero image.", slide.src);
+        scheduleRotation();
+      };
+      preload.src = slide.src;
+    }
+
+    homeHero.querySelectorAll("[data-home-hero-direction]").forEach((button) => {
+      button.addEventListener("click", () => {
+        window.clearTimeout(rotationTimer);
+        showSlide(currentSlide + Number(button.dataset.homeHeroDirection));
+      });
+    });
+
+    scheduleRotation();
+  }
 }
 
 const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
@@ -58,26 +179,54 @@ if (restaurantMenuContainer) {
   const liveMenuStatus = document.querySelector("[data-live-menu-status]");
 
   function renderRestaurantMenu(menu) {
+    const menuType = restaurantMenuContainer.dataset.menuType || "food";
+    const menuLabel = menuType === "drinks" ? "Nápojový lístek" : "Jídelní lístek";
+
     if (!menu || !Array.isArray(menu.sections)) {
-      restaurantMenuContainer.textContent = "Jídelní lístek momentálně není k dispozici.";
+      restaurantMenuContainer.textContent = `${menuLabel} momentálně není k dispozici.`;
       return false;
     }
 
-    restaurantMenuContainer.innerHTML = menu.sections.map((section) => `
+    const sections = menu.sections.filter((section) => {
+      const isDrinksSection = section.type === "drinks"
+        || (!section.type && section.title.toLocaleLowerCase("cs").includes("nápoj"));
+      return menuType === "drinks" ? isDrinksSection : !isDrinksSection;
+    });
+
+    restaurantMenuContainer.innerHTML = sections.map((section) => `
       <section class="menu-category">
         <div class="menu-category-heading">
           <h3>${escapeHtml(section.title)}</h3>
           ${section.description ? `<p>${escapeHtml(section.description)}</p>` : ""}
         </div>
-        ${(section.items || []).map((item) => `
-          <article class="menu-item">
-            <div>
-              <h4>${escapeHtml(item.name)}</h4>
-              ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ""}
-            </div>
-            ${item.price ? `<span class="menu-item-price">${escapeHtml(item.price)}</span>` : ""}
-          </article>
-        `).join("")}
+        ${(section.items || []).map((item) => {
+          const legacyVolume = menuType === "drinks"
+            && !item.prices?.length
+            && item.price
+            && /^\d+(?:[,.]\d+)?\s*(?:ml|cl|dcl|l)?$/i.test(String(item.description || "").trim());
+          const prices = Array.isArray(item.prices) && item.prices.length
+            ? item.prices.filter((price) => price.price)
+            : item.price
+              ? [{ volume: legacyVolume ? item.description : "", price: item.price }]
+              : [];
+
+          return `
+            <article class="menu-item">
+              <div>
+                <h4>${escapeHtml(item.name)}</h4>
+                ${item.description && !legacyVolume ? `<p>${escapeHtml(item.description)}</p>` : ""}
+              </div>
+              ${prices.length
+                ? `<div class="menu-item-prices">${prices.map((price) => `
+                    <span class="menu-item-price">
+                      ${menuType === "drinks" && price.volume ? `<small>${escapeHtml(price.volume)}</small>` : ""}
+                      <strong>${escapeHtml(price.price)}</strong>
+                    </span>
+                  `).join("")}</div>`
+                : ""}
+            </article>
+          `;
+        }).join("")}
       </section>
     `).join("");
     if (notice) notice.textContent = menu.notice || "";
@@ -89,7 +238,7 @@ if (restaurantMenuContainer) {
     const config = window.supabaseSiteConfig;
     if (config?.url && config?.anonKey) {
       restaurantMenuContainer.textContent = "Aktuální nabídku se nepodařilo načíst. Zkuste to prosím znovu později.";
-      if (liveMenuStatus) liveMenuStatus.textContent = "Online jídelní lístek není dostupný; ověřte připojení k Supabase.";
+      if (liveMenuStatus) liveMenuStatus.textContent = `Online ${restaurantMenuContainer.dataset.menuType === "drinks" ? "nápojový" : "jídelní"} lístek není dostupný; ověřte připojení k Supabase.`;
     } else {
       renderRestaurantMenu(window.restaurantMenu);
       if (liveMenuStatus) {
@@ -107,7 +256,7 @@ if (restaurantMenuContainer) {
         if (error) {
           console.error("Could not load the live restaurant menu.", error);
           restaurantMenuContainer.textContent = "Aktuální nabídku se nepodařilo načíst. Zkuste to prosím znovu později.";
-          if (liveMenuStatus) liveMenuStatus.textContent = "Online jídelní lístek je dočasně nedostupný.";
+          if (liveMenuStatus) liveMenuStatus.textContent = `Online ${restaurantMenuContainer.dataset.menuType === "drinks" ? "nápojový" : "jídelní"} lístek je dočasně nedostupný.`;
           return;
         }
 
@@ -116,7 +265,7 @@ if (restaurantMenuContainer) {
       .catch((error) => {
         console.error("Could not load the live restaurant menu.", error);
         restaurantMenuContainer.textContent = "Aktuální nabídku se nepodařilo načíst. Zkuste to prosím znovu později.";
-        if (liveMenuStatus) liveMenuStatus.textContent = "Online jídelní lístek je dočasně nedostupný.";
+        if (liveMenuStatus) liveMenuStatus.textContent = `Online ${restaurantMenuContainer.dataset.menuType === "drinks" ? "nápojový" : "jídelní"} lístek je dočasně nedostupný.`;
       });
   }
 }

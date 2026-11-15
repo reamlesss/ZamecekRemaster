@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Jídelní lístek zámecké restaurace v Kališti. Teplá i studená lokální kuchyně, steakové speciality na kamenném grilu a nápoje."
+      content="Jídelní lístek zámecké restaurace v Kališti. Teplá i studená lokální kuchyně a speciality na kamenném grilu."
     />
     <meta name="theme-color" content="#f7f0e6" />
     <title>Jídelní lístek — Zámeček Kaliště</title>
@@ -20,6 +20,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="supabase-config.js" defer></script>
     <script src="supabase-client.js" defer></script>
+    <script src="site-nav.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -35,16 +36,7 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
           <span class="menu-toggle-lines" aria-hidden="true"></span><span class="sr-only">Otevřít navigaci</span>
         </button>
-        <nav class="primary-nav" id="primary-nav" aria-label="Hlavní navigace">
-          <a href="index.html#zamecek">Zámeček</a>
-          <a href="accommodations.html">Ubytování</a>
-          <a href="index.html#zazitky">Zážitky</a>
-          <a href="photos.html">Fotogalerie</a>
-          <a href="menu.html" aria-current="page">Jídelní lístek</a>
-          <a href="weddings.html">Svatby &amp; akce</a>
-          <a href="contact.html">Kontakt</a>
-          <a class="nav-cta" href="reservations.html">Rezervovat <span aria-hidden="true">↗</span></a>
-        </nav>
+        <nav class="primary-nav" id="primary-nav" aria-label="Hlavní navigace" data-site-nav></nav>
       </div>
     </header>
     <main id="main" class="restaurant-menu-page">
@@ -53,20 +45,24 @@
           <div class="menu-page-heading">
             <p class="eyebrow"><span></span> Zámecká restaurace</p>
             <h1 class="section-title">Dobré jídlo.<br /><em>Ještě lepší chvíle.</em></h1>
-            <p>Poctivá lokální kuchyně, speciality z kamenného grilu a něco dobrého k pití v klidné atmosféře Zámečku.</p>
+            <p>Poctivá lokální kuchyně a speciality z kamenného grilu v klidné atmosféře Zámečku.</p>
             <div class="menu-restaurant-facts">
               <span>70 míst v restauraci</span><span aria-hidden="true">·</span>
               <span>Letní zastřešená terasa</span><span aria-hidden="true">·</span>
               <span>Nekuřácké prostředí</span>
             </div>
           </div>
+          <nav class="menu-type-nav" aria-label="Nabídka restaurace">
+            <a href="menu.html" aria-current="page">Jídelní lístek</a>
+            <a href="drinks.html">Nápojový lístek <span aria-hidden="true">↗</span></a>
+          </nav>
           <div class="menu-paper">
             <div class="menu-paper-heading">
               <span class="menu-paper-mark" aria-hidden="true">✳</span>
               <p class="eyebrow"><span></span> Nabídka restaurace <span></span></p>
               <h2>Jídelní <em>lístek</em></h2>
             </div>
-            <div class="menu-sections" data-restaurant-menu></div>
+            <div class="menu-sections" data-restaurant-menu data-menu-type="food"></div>
             <p class="menu-notice" data-menu-notice></p>
             <p class="live-menu-status" data-live-menu-status aria-live="polite"></p>
           </div>

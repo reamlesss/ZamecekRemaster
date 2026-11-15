@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Půjčovna na Zámečku Kaliště. Prohlédněte si ceník půjčovného kol, koloběžek, vodního šlapadla, pramice a paddleboardu."
+    />
+    <meta name="theme-color" content="#f7f0e6" />
+    <title>Půjčovna — Zámeček Kaliště</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="site-nav.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Přejít k obsahu</a>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="index.html#top" aria-label="Zámeček Kaliště — úvod">
+          <span class="brand-logos" aria-hidden="true">
+            <img class="brand-logo brand-logo-dark" src="Images/Logo.png" alt="" />
+            <img class="brand-logo brand-logo-light" src="Images/lightmode-logo.png" alt="" />
+          </span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-toggle-lines" aria-hidden="true"></span>
+          <span class="sr-only">Otevřít navigaci</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Hlavní navigace" data-site-nav></nav>
+      </div>
+    </header>
+
+    <main id="main" class="rental-page section-pad">
+      <div class="page-width">
+        <header class="rental-page-heading">
+          <!-- <p class="eyebrow"><span></span> Vyrazte za zážitky</p> -->
+          <h1 class="section-title">Půjčovna</h1>
+          <p>
+            Prohlédněte si ceník půjčovného. K dispozici jsou kola, koloběžky,
+            vodní šlapadlo, pramice a paddleboard.
+          </p>
+        </header>
+        <figure class="rental-poster">
+          <img
+            src="Images/PU%CC%8AJC%CC%8COVNA_50x90.jpg"
+            alt="Ceník půjčovny na Zámečku: kolo, koloběžka, vodní šlapadlo, pramice a paddleboard včetně cen pronájmu a kaucí."
+          />
+        </figure>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner page-width">
+        <a class="brand footer-brand" href="index.html#top" aria-label="Zámeček Kaliště — zpět na úvod">
+          <span class="brand-name">Zámeček Kaliště</span>
+        </a>
+        <p>Pro chvíle, na které se nezapomíná.</p>
+        <a class="back-top" href="#top">Zpět nahoru <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="footer-bottom page-width"><span>© <span data-current-year></span> Zámeček Kaliště</span><span>S láskou v Posázaví</span></div>
+    </footer>
+  </body>
+</html>

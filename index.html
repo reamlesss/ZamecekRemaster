@@ -17,6 +17,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="site-nav.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -36,26 +37,23 @@
           <span class="sr-only">Otevřít navigaci</span>
         </button>
 
-        <nav class="primary-nav" id="primary-nav" aria-label="Hlavní navigace">
-          <a href="index.html">Zámeček</a>
-          <a href="accommodations.html">Ubytování</a>
-          <a href="index.html#zazitky">Zážitky</a>
-          <a href="photos.html">Fotogalerie</a>
-          <a href="menu.html">Jídelní lístek</a>
-          <a href="weddings.html">Svatby &amp; akce</a>
-          <a href="contact.html">Kontakt</a>
-          <a class="nav-cta" href="reservations.html">Rezervovat</a>
-        </nav>
+        <nav class="primary-nav" id="primary-nav" aria-label="Hlavní navigace" data-site-nav></nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero" aria-labelledby="hero-title" data-home-hero>
         <img
-          class="hero-image"
+          class="hero-image is-active"
           src="https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200000000-4188a42862/exter_3.jpg"
           alt="Zámeček Kaliště zasazený do zeleně Posázaví"
           fetchpriority="high"
+        />
+        <img
+          class="hero-image"
+          src="https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200000003-1a87f1b861/restaurace%20z%C3%A1me%C4%8Dek.jpg"
+          alt=""
+          aria-hidden="true"
         />
         <div class="hero-shade"></div>
         <div class="hero-content page-width">
@@ -70,8 +68,49 @@
             <!-- <a class="hero-phone" href="tel:+420603543629"><span class="phone-icon" aria-hidden="true">  </span> +420 603 543 629</a> -->
           </div>
         </div>
+        <div class="hero-carousel-controls" role="group" aria-label="Ovládání fotografií">
+          <button type="button" data-home-hero-direction="-1" aria-label="Předchozí fotografie">←</button>
+          <button type="button" data-home-hero-direction="1" aria-label="Další fotografie">→</button>
+        </div>
         <!-- <div class="hero-note"><span class="note-line"></span><span>U řeky Sázavy</span></div> -->
         <a class="scroll-cue" href="#zamecek" aria-label="Posunout na další sekci"><span></span></a>
+      </section>
+
+      <section class="news section-pad" aria-labelledby="news-title">
+        <div class="page-width">
+          <div class="section-heading news-heading">
+            <div>
+              <p class="eyebrow"><span></span> Co se u nás chystá</p>
+              <h2 class="section-title" id="news-title">Novinky a <em>akce.</em></h2>
+            </div>
+            <p class="section-aside">Pozvánky na nadcházející události a novinky ze Zámečku Kaliště.</p>
+          </div>
+          <article class="news-event-card">
+            <button class="news-event-poster" type="button" data-open-event-poster aria-label="Zobrazit plakát k akci Silvestr 2026">
+              <img
+                src="Events/zamecekfinla_page-0001.jpg"
+                alt="Plakát na Silvestr 2026 na Zámečku Kaliště"
+                loading="lazy"
+              />
+            </button>
+            <div class="news-event-content">
+              <p class="news-event-kicker">31. prosince 2026 · Zámeček Kaliště</p>
+              <h3>Silvestr <em>2026</em></h3>
+              <p class="news-event-intro">Oslavte příchod nového roku v příjemné atmosféře Zámečku.</p>
+              <ul class="news-event-details">
+                <li>Bohatý silvestrovský raut za 890 Kč</li>
+                <li>Hudba po celý večer podle přání a výběru</li>
+                <li>Welcome drink a závěrečný ohňostroj při vstupu do roku 2027</li>
+              </ul>
+              <div class="news-event-actions">
+                <button class="button news-event-button" type="button" data-open-event-poster>
+                  Zobrazit plakát <span aria-hidden="true">↗</span>
+                </button>
+                <p class="news-event-reservation">Nutná rezervace: <a href="tel:+420605909720">605 909 720</a></p>
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section class="opening-hours section-pad" aria-labelledby="opening-hours-title">
@@ -351,6 +390,21 @@
           </div>
         </div>
       </section>
+
+      <dialog class="news-poster-dialog" data-event-poster-dialog aria-labelledby="event-poster-title">
+        <div class="news-poster-dialog-header">
+          <h2 id="event-poster-title">Plakát: Silvestr 2026</h2>
+          <button class="news-poster-dialog-close" type="button" data-close-event-poster aria-label="Zavřít náhled">×</button>
+        </div>
+        <img
+          class="news-poster-dialog-image"
+          src="Events/zamecekfinla_page-0001.jpg"
+          alt="Plakát na Silvestr 2026: raut, hudba, welcome drink a ohňostroj."
+        />
+        <a class="button news-event-button news-poster-download" href="Events/zamecekfinla_page-0001.jpg" download="Silvestr_2026.jpg">
+          Stáhnout plakát <span aria-hidden="true">↓</span>
+        </a>
+      </dialog>
     </main>
 
     <footer class="site-footer">

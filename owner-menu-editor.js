@@ -40,6 +40,58 @@ if (!menuForm || !sectionList || !statusMessage || !menuNotice) {
     return { label, field };
   }
 
+  function makeSectionTypeField(section) {
+    const label = document.createElement("label");
+    label.className = "owner-field";
+    const labelText = document.createElement("span");
+    labelText.textContent = "Typ kategorie";
+    const field = document.createElement("select");
+    const choices = [
+      ["food", "Jídelní lístek"],
+      ["drinks", "Nápojový lístek"],
+    ];
+
+    choices.forEach(([value, text]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = text;
+      field.append(option);
+    });
+
+    const existingType = section.type;
+    field.value = existingType === "drinks" || existingType === "food"
+      ? existingType
+      : section.title?.toLocaleLowerCase("cs").includes("nápoj")
+        ? "drinks"
+        : "food";
+    section.type = field.value;
+    field.addEventListener("change", () => {
+      if (field.value === "drinks") {
+        section.items?.forEach((item) => {
+          if (!Array.isArray(item.prices)) {
+            item.prices = [{ volume: "", price: item.price || "" }];
+          }
+          delete item.price;
+        });
+      } else if (section.type === "drinks") {
+        section.items?.forEach((item) => {
+          if (!item.price && item.prices?.[0]?.price) {
+            item.price = item.prices[0].price;
+          }
+          delete item.prices;
+        });
+      }
+      section.type = field.value;
+      markDirty();
+      renderEditor();
+      sectionList.children[[...menu.sections].indexOf(section)]
+        ?.querySelector(".owner-field select")
+        ?.focus();
+    });
+    label.append(labelText, field);
+    return label;
+  }
+
   function makeButton(text, className, onClick) {
     const button = document.createElement("button");
     button.type = "button";
@@ -72,6 +124,7 @@ if (!menuForm || !sectionList || !statusMessage || !menuNotice) {
       }));
       sectionCard.append(heading);
 
+      sectionCard.append(makeSectionTypeField(section));
       const sectionTitle = makeField("Název kategorie", section.title);
       sectionTitle.field.addEventListener("input", () => {
         section.title = sectionTitle.field.value;
@@ -117,13 +170,42 @@ if (!menuForm || !sectionList || !statusMessage || !menuNotice) {
         itemDescription.field.addEventListener("input", () => {
           item.description = itemDescription.field.value;
         });
-        const itemPrice = makeField("Cena (nepovinná)", item.price, {
-          placeholder: "např. 245 Kč",
-        });
-        itemPrice.field.addEventListener("input", () => {
-          item.price = itemPrice.field.value;
-        });
-        itemCard.append(itemName.label, itemDescription.label, itemPrice.label);
+        itemCard.append(itemName.label, itemDescription.label);
+        if (section.type === "drinks") {
+          const prices = Array.isArray(item.prices)
+            ? item.prices
+            : [{ volume: "", price: item.price || "" }];
+          while (prices.length < 2) prices.push({ volume: "", price: "" });
+          item.prices = prices.slice(0, 2);
+          delete item.price;
+
+          item.prices.forEach((price, priceIndex) => {
+            const pricePair = document.createElement("div");
+            pricePair.className = "owner-price-pair";
+            const volume = makeField(`Objem ${priceIndex + 1} (nepovinný)`, price.volume, {
+              placeholder: "např. 0,3 l",
+            });
+            volume.field.addEventListener("input", () => {
+              price.volume = volume.field.value;
+            });
+            const priceField = makeField(`Cena ${priceIndex + 1} (nepovinná)`, price.price, {
+              placeholder: "např. 45 Kč",
+            });
+            priceField.field.addEventListener("input", () => {
+              price.price = priceField.field.value;
+            });
+            pricePair.append(volume.label, priceField.label);
+            itemCard.append(pricePair);
+          });
+        } else {
+          const itemPrice = makeField("Cena (nepovinná)", item.price, {
+            placeholder: "např. 245 Kč",
+          });
+          itemPrice.field.addEventListener("input", () => {
+            item.price = itemPrice.field.value;
+          });
+          itemCard.append(itemPrice.label);
+        }
         sectionCard.append(itemCard);
       });
 
@@ -201,6 +283,16 @@ if (!menuForm || !sectionList || !statusMessage || !menuNotice) {
     if (invalidItem !== -1) {
       statusMessage.textContent = `Doplňte názvy všech položek v kategorii „${menu.sections[invalidItem].title}“.`;
       sectionList.children[invalidItem]?.querySelector(".owner-item-card input")?.focus();
+      return;
+    }
+    const invalidDrinkPrice = menu.sections.findIndex((section) =>
+      section.type === "drinks" && section.items.some((item) =>
+        item.prices?.some((price) => String(price.volume || "").trim() && !String(price.price || "").trim()),
+      ),
+    );
+    if (invalidDrinkPrice !== -1) {
+      statusMessage.textContent = `Doplňte cenu u každého vyplněného objemu v kategorii „${menu.sections[invalidDrinkPrice].title}“.`;
+      sectionList.children[invalidDrinkPrice]?.querySelector(".owner-price-pair .owner-field:nth-child(2) input")?.focus();
       return;
     }
 
