@@ -447,7 +447,6 @@ if (apartmentPage) {
     apartmentPage.innerHTML = `
       <section class="apartment-hero" aria-labelledby="apartment-title">
         <img class="apartment-hero-image" src="${escapeHtml(firstPhoto[0])}" alt="${escapeHtml(firstPhoto[1])}" fetchpriority="high" />
-        <div class="apartment-hero-shade"></div>
         <div class="apartment-hero-content page-width">
           <nav class="breadcrumb breadcrumb-light" aria-label="Drobečková navigace">
             <a href="index.html">Úvod</a><span aria-hidden="true">/</span><a href="accommodations.html">Ubytování</a><span aria-hidden="true">/</span><span aria-current="page">${title}</span>

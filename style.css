@@ -777,8 +777,7 @@ button {
   box-shadow: 0 18px 55px rgba(57, 52, 43, 0.13);
 }
 
-.hero-image,
-.hero-shade {
+.hero-image {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -837,14 +836,6 @@ button {
   outline-offset: 3px;
 }
 
-/* Dark gradient so the text stays readable */
-.hero-shade {
-  border-radius: inherit;
-  background:
-    linear-gradient(90deg, rgba(47, 33, 24, 0.8), rgba(47, 33, 24, 0.48) 47%, rgba(47, 33, 24, 0.13)),
-    linear-gradient(0deg, rgba(47, 33, 24, 0.3), transparent 45%);
-}
-
 .hero-content {
   position: relative;
   z-index: 1;
@@ -867,6 +858,154 @@ button {
   justify-content: center;
 }
 
+.hero[data-home-hero] .hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(760px, calc(100% - 48px));
+  min-height: 0;
+  margin: 0;
+  align-items: center;
+  padding: 0;
+  color: white;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.hero[data-home-hero] .hero-content::before {
+  position: absolute;
+  z-index: -1;
+  inset: -42px -70px;
+  background: radial-gradient(ellipse, rgba(24, 16, 10, 0.42), rgba(24, 16, 10, 0.18) 48%, transparent 76%);
+  content: "";
+  pointer-events: none;
+}
+
+.hero[data-home-hero]:not(.wedding-page-hero) .hero-content h1 {
+  font-size: clamp(56px, 7vw, 88px);
+  line-height: 1;
+  text-shadow: 0 0px 100px rgba(0, 0, 0, 0.9), 0 0px 199px rgba(0, 0, 0, 0.7);
+
+}
+
+.hero[data-home-hero]:not(.wedding-page-hero) .hero-content h1 em {
+  color: #f0d7b8;
+}
+
+.hero[data-home-hero]:not(.wedding-page-hero) .hero-intro {
+  max-width: 580px;
+  margin: 16px auto 0;
+  color: white;
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 400;
+  line-height: 1.7;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 3px 14px rgba(0, 0, 0, 0.8);
+}
+
+.hero[data-home-hero]:not(.wedding-page-hero) .hero-content > .eyebrow {
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+.hero[data-home-hero]:not(.wedding-page-hero) .hero-photo-link {
+  border-color: rgba(255, 255, 255, 0.72);
+  color: white;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+.photo-story {
+  background: var(--paper);
+}
+
+.photo-story-heading {
+  margin-bottom: 46px;
+}
+
+.photo-story-grid {
+  display: grid;
+  height: 520px;
+  grid-template-columns: 1.35fr 0.65fr 0.65fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+}
+
+.photo-story-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #382a22;
+}
+
+.photo-story-card-large {
+  grid-row: 1 / 3;
+}
+
+.photo-story-card-wide {
+  grid-column: 2 / 4;
+}
+
+.photo-story-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out), filter 700ms var(--ease-out);
+}
+
+.photo-story-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(24, 16, 10, 0.72));
+  pointer-events: none;
+}
+
+.photo-story-card > span {
+  position: absolute;
+  z-index: 1;
+  right: 18px;
+  bottom: 14px;
+  left: 18px;
+  color: white;
+  font-family: var(--serif);
+  font-size: clamp(18px, 2vw, 28px);
+  line-height: 1.1;
+}
+
+.photo-story-card:hover img {
+  filter: saturate(1.08);
+  transform: scale(1.035);
+}
+
+.home-intro {
+  background: var(--paper);
+}
+
+.home-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(48px, 9vw, 130px);
+}
+
+.home-intro-title {
+  max-width: 520px;
+  font-size: clamp(52px, 7vw, 88px);
+  line-height: 1;
+}
+
+.home-intro-title em {
+  color: var(--clay);
+}
+
+.home-intro-grid > p {
+  max-width: 570px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.9;
+}
+
 .hero-content .eyebrow {
   animation: rise-in 700ms 100ms both;
 }
@@ -884,9 +1023,10 @@ button {
 
 .hero-intro {
   max-width: 460px;
-  margin: 26px 0 0;
+  margin: -16px 0 0;
   color: rgba(255, 255, 255, 0.82);
   font-size: 15px;
+  font-weight: bold;
   line-height: 1.8;
   animation: rise-in 800ms 360ms both;
 }
@@ -1027,8 +1167,6 @@ button {
   gap: 18px;
   padding: 17px 20px;
   border-radius: 0;
-  background: rgba(44, 52, 43, 0.88);
-  backdrop-filter: blur(8px);
   color: white;
   font-size: 10px;
   letter-spacing: 0.08em;
@@ -1166,12 +1304,6 @@ button {
 .stay-card:hover > img {
   transform: scale(1.045);
   filter: saturate(1);
-}
-
-.stay-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(37, 43, 34, 0.82), rgba(37, 43, 34, 0.03) 80%);
 }
 
 .stay-card-content {
@@ -1343,13 +1475,6 @@ button {
   position: absolute;
   inset: 0 50% 0 0;
   overflow: hidden;
-}
-
-.wedding-image::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(52, 37, 28, 0.02), rgba(52, 37, 28, 0.27));
-  content: "";
 }
 
 .wedding-image img {
@@ -2007,7 +2132,7 @@ button {
 .section-subtitle {
   font-family: var(--serif);
   /* font-family: var(--sans); */
-  letter-spacing: 0.2em;
+  /* letter-spacing: 0.2em; */
   font-weight: 400;
   font-size: clamp(20px, 6.4vw, 25px);
   /* background-color: var(--paper-deep); */
@@ -2382,8 +2507,7 @@ button {
   color: white;
 }
 
-.apartment-hero-image,
-.apartment-hero-shade {
+.apartment-hero-image {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2393,10 +2517,6 @@ button {
 .apartment-hero-image {
   object-fit: cover;
   object-position: center 54%;
-}
-
-.apartment-hero-shade {
-  background: linear-gradient(90deg, rgba(42, 29, 21, 0.82), rgba(42, 29, 21, 0.45) 54%, rgba(42, 29, 21, 0.12)), linear-gradient(0deg, rgba(34, 22, 15, 0.45), transparent 56%);
 }
 
 .apartment-hero-content {
@@ -3992,15 +4112,6 @@ button {
   transition: transform 500ms var(--ease-out), filter 300ms ease;
 }
 
-/* Gradient behind the caption */
-.photo-card::after {
-  position: absolute;
-  inset: 35% 0 0;
-  background: linear-gradient(0deg, rgba(32, 22, 16, 0.78), transparent);
-  content: "";
-  pointer-events: none;
-}
-
 .photo-card:hover img,
 .photo-card:focus-visible img {
   transform: scale(1.045);
@@ -4134,6 +4245,205 @@ button {
   right: -21px;
 }
 
+/* ---- Venue pages -------------------------------------------------------- */
+
+.venue-hero {
+  position: relative;
+  display: flex;
+  min-height: min(660px, calc(100svh - 90px));
+  align-items: flex-end;
+  overflow: hidden;
+  background: #382a22;
+  color: white;
+}
+
+.venue-hero::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(24, 16, 10, 0.139), rgba(24, 16, 10, 0.08) 80%),
+    linear-gradient(0deg, rgba(24, 16, 10, 0.72), transparent 70%);
+  content: "";
+}
+
+.venue-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+}
+
+.venue-hero-copy {
+  position: relative;
+  z-index: 1;
+  padding-block: 0 76px;
+}
+
+.venue-hero-copy .eyebrow {
+  margin-bottom: 20px;
+}
+
+.venue-hero-copy .section-title {
+  max-width: 760px;
+  margin-bottom: 18px;
+  color: white;
+  font-size: clamp(52px, 7vw, 88px);
+  line-height: 1.02;
+}
+
+.venue-hero-copy .section-title em {
+  color: #f0d7b8;
+}
+
+.venue-hero-copy > p:not(.eyebrow) {
+  max-width: 540px;
+  margin: 0 0 28px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.8;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.venue-intro {
+  background: var(--paper);
+}
+
+.venue-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(48px, 9vw, 130px);
+}
+
+.venue-intro-grid .section-title {
+  max-width: 520px;
+  font-size: clamp(44px, 5.5vw, 70px);
+  line-height: 1.04;
+}
+
+.venue-intro-copy {
+  max-width: 620px;
+  color: var(--muted);
+}
+
+.venue-intro-copy p {
+  margin: 0 0 20px;
+  line-height: 1.9;
+}
+
+.venue-intro-copy .lead {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.4vw, 28px);
+  line-height: 1.5;
+}
+
+.venue-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 27px 0 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.venue-facts li {
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.venue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+}
+
+.venue-gallery {
+  background: var(--paper-deep);
+}
+
+.venue-photo-grid {
+  display: grid;
+  min-height: 500px;
+  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-rows: repeat(2, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.venue-photo {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #382a22;
+}
+
+.venue-photo-feature {
+  grid-row: span 2;
+}
+
+.venue-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms var(--ease-out);
+}
+
+.venue-photo:hover img {
+  transform: scale(1.035);
+}
+
+.venue-photo::after {
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgba(24, 16, 10, 0.68));
+  content: "";
+  pointer-events: none;
+}
+
+.venue-photo figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 18px;
+  bottom: 15px;
+  left: 18px;
+  color: white;
+  font-family: var(--serif);
+  font-size: 21px;
+}
+
+.venue-photo-grid-cellar {
+  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-rows: minmax(310px, 430px);
+}
+
+.venue-photo-grid-cellar .venue-photo-feature {
+  grid-row: auto;
+}
+
+.venue-next-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.venue-next-link p {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 20px;
+}
+
 
 /* ==========================================================================
    24. RESPONSIVE OVERRIDES
@@ -4149,7 +4459,7 @@ button {
     min-height: 0;
   }
 
-  .hero:not(.wedding-page-hero) .hero-content {
+  .hero:not(.wedding-page-hero):not([data-home-hero]) .hero-content {
     min-height: 100%;
     padding-top: clamp(32px, 5vh, 60px);
     padding-bottom: 0;
@@ -4246,6 +4556,16 @@ button {
 
   .section-pad {
     padding-block: 83px;
+  }
+
+  .home-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .home-intro-title {
+    max-width: 450px;
+    font-size: clamp(46px, 11vw, 64px);
   }
 
   .rental-page-heading {
@@ -4429,10 +4749,38 @@ button {
     border-radius: 17px;
   }
 
-  .hero-shade {
-    background:
-      linear-gradient(90deg, rgba(47, 33, 24, 0.78), rgba(47, 33, 24, 0.26)),
-      linear-gradient(0deg, rgba(47, 33, 24, 0.32), transparent 48%);
+  .hero[data-home-hero] {
+    width: 100%;
+    min-height: 620px;
+    border-radius: 0 0 17px 17px;
+  }
+
+  .hero[data-home-hero] .hero-content {
+    top: 50%;
+    left: 50%;
+    width: calc(100% - 40px);
+    max-width: 600px;
+    padding: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero[data-home-hero]:not(.wedding-page-hero) .hero-content h1 {
+    font-size: clamp(44px, 11vw, 64px);
+  }
+
+  .hero[data-home-hero]:not(.wedding-page-hero) .hero-intro {
+    max-width: 480px;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  .hero[data-home-hero]:not(.wedding-page-hero) .hero-content > .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .hero[data-home-hero]:not(.wedding-page-hero) .hero-actions {
+    gap: 16px;
+    margin-top: 24px;
   }
 
   .hero-carousel-controls {
@@ -4675,10 +5023,6 @@ button {
     height: 330px;
   }
 
-  .wedding-image::after {
-    background: linear-gradient(0deg, rgba(49, 34, 25, 0.22), transparent 60%);
-  }
-
   .wedding-copy {
     grid-column: auto;
     max-width: 580px;
@@ -4783,6 +5127,42 @@ button {
     padding-block: 78px 83px;
   }
 
+  /* -- Photo story -- */
+  .photo-story {
+    padding-block: 78px;
+  }
+
+  .photo-story-heading {
+    margin-bottom: 32px;
+  }
+
+  .photo-story-grid {
+    height: auto;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 280px 180px 180px;
+    gap: 9px;
+  }
+
+  .photo-story-card {
+    border-radius: 10px;
+  }
+
+  .photo-story-card-large {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .photo-story-card-wide {
+    grid-column: 1 / 3;
+  }
+
+  .photo-story-card > span {
+    right: 12px;
+    bottom: 10px;
+    left: 12px;
+    font-size: 17px;
+  }
+
   .gallery-heading > .text-link {
     margin-top: 21px;
   }
@@ -4833,10 +5213,6 @@ button {
 
   .apartment-hero-image {
     object-position: 58% center;
-  }
-
-  .apartment-hero-shade {
-    background: linear-gradient(90deg, rgba(42, 29, 21, 0.77), rgba(42, 29, 21, 0.3)), linear-gradient(0deg, rgba(34, 22, 15, 0.42), transparent 58%);
   }
 
   .apartment-hero-content {
@@ -5124,6 +5500,64 @@ button {
     font-size: 9px;
   }
 
+  .venue-hero {
+    min-height: 560px;
+  }
+
+  .venue-hero-copy {
+    padding-bottom: 54px;
+  }
+
+  .venue-hero-copy .section-title {
+    font-size: clamp(43px, 10vw, 62px);
+  }
+
+  .venue-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .venue-intro-grid .section-title {
+    font-size: clamp(42px, 10vw, 58px);
+  }
+
+  .venue-photo-grid,
+  .venue-photo-grid-cellar {
+    min-height: 0;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 190px;
+    gap: 9px;
+  }
+
+  .venue-photo-grid .venue-photo-feature {
+    grid-column: 1 / 3;
+    grid-row: auto;
+  }
+
+  .venue-photo-grid-cellar .venue-photo-feature {
+    grid-column: 1 / 3;
+  }
+
+  .venue-photo {
+    border-radius: 9px;
+  }
+
+  .venue-photo figcaption {
+    right: 11px;
+    bottom: 10px;
+    left: 11px;
+    font-size: 17px;
+  }
+
+  .venue-next-link {
+    display: block;
+    margin-top: 28px;
+  }
+
+  .venue-next-link .text-link {
+    margin-top: 10px;
+  }
+
   .photo-lightbox {
     width: calc(100vw - 28px);
     padding: 15px;
@@ -5382,17 +5816,7 @@ button {
     box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
   }
 
-  .hero-shade {
-    background:
-      linear-gradient(90deg, rgba(25, 17, 13, 0.83), rgba(25, 17, 13, 0.55) 47%, rgba(25, 17, 13, 0.16)),
-      linear-gradient(0deg, rgba(25, 17, 13, 0.34), transparent 45%);
-  }
-
   /* ---- Welcome ---- */
-
-  .image-caption {
-    background: rgba(35, 23, 16, 0.91);
-  }
 
   .image-caption span:first-child,
   .slide-count {
@@ -5427,15 +5851,11 @@ button {
   }
 
   .stay-card > img {
-    filter: saturate(0.76) brightness(0.82);
+    filter: saturate(0.76);
   }
 
   .stay-card:hover > img {
-    filter: saturate(0.94) brightness(0.9);
-  }
-
-  .stay-overlay {
-    background: linear-gradient(0deg, rgba(22, 15, 11, 0.91), rgba(22, 15, 11, 0.08) 80%);
+    filter: saturate(0.94);
   }
 
   /* ---- Experiences ---- */
@@ -5529,10 +5949,6 @@ button {
 
   .wedding {
     background: #302117;
-  }
-
-  .wedding-image::after {
-    background: linear-gradient(90deg, rgba(34, 22, 15, 0.06), rgba(34, 22, 15, 0.48));
   }
 
   .wedding-copy .section-title em,
@@ -5704,10 +6120,6 @@ button {
 
   .apartment-hero {
     background: #211813;
-  }
-
-  .apartment-hero-shade {
-    background: linear-gradient(90deg, rgba(25, 17, 13, 0.85), rgba(25, 17, 13, 0.52) 54%, rgba(25, 17, 13, 0.16)), linear-gradient(0deg, rgba(25, 17, 13, 0.5), transparent 56%);
   }
 
   .apartment-hero h1 em {

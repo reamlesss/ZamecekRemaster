@@ -1,5 +1,5 @@
 const currentPage = window.location.pathname.split("/").pop() || "index.html";
-const restaurantPages = new Set(["menu.html", "drinks.html"]);
+const restaurantPages = new Set(["restaurant.html", "vinarna.html", "menu.html", "drinks.html"]);
 
 function currentPageAttribute(matches) {
   return matches.includes(currentPage) ? ' aria-current="page"' : "";
@@ -16,6 +16,8 @@ document.querySelectorAll("[data-site-nav]").forEach((nav) => {
         Restaurace <span aria-hidden="true">▾</span>
       </button>
       <ul class="nav-dropdown-menu" id="restaurant-nav-menu">
+        <li><a href="restaurant.html"${currentPageAttribute(["restaurant.html"])}>Restaurace</a></li>
+        <li><a href="vinarna.html"${currentPageAttribute(["vinarna.html"])}>Vinárna</a></li>
         <li><a href="menu.html"${currentPageAttribute(["menu.html"])}>Jídelní lístek</a></li>
         <li><a href="drinks.html"${currentPageAttribute(["drinks.html"])}>Nápojový lístek</a></li>
       </ul>

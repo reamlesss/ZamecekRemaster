@@ -42,7 +42,7 @@
     </header>
 
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title" data-home-hero>
+      <section class="hero" aria-labelledby="home-hero-title" data-home-hero>
         <img
           class="hero-image is-active"
           src="https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200000000-4188a42862/exter_3.jpg"
@@ -55,25 +55,52 @@
           alt=""
           aria-hidden="true"
         />
-        <div class="hero-shade"></div>
         <div class="hero-content page-width">
-          <p class="eyebrow eyebrow-light"><span></span> Poddubí · Ladův kraj · kousek od Prahy</p>
-          <h1 id="hero-title">Zámeček<br /> <em>Kaliště</em></h1>
+          <p class="eyebrow eyebrow-light"><span></span> Lovecký zámeček v srdci Posázaví</p>
+          <h1 id="home-hero-title">Zámeček <em>Kaliště</em></h1>
           <p class="hero-intro">
-            Objevte kouzlo loveckého zámečku na břehu Sázavy. Pro chvíle odpočinku,
-            které si budete chtít připomínat.
+            Objevte kouzlo loveckého zámečku na břehu Sázavy. V malebném Posázaví
+            najdete místo pro odpočinek, dobré jídlo i chvíle, na které budete rádi vzpomínat.
           </p>
           <div class="hero-actions">
-            <!-- <a class="button button-light" href="#zamecek">Objevte Zámeček <span aria-hidden="true">↓</span></a> -->
-            <!-- <a class="hero-phone" href="tel:+420603543629"><span class="phone-icon" aria-hidden="true">  </span> +420 603 543 629</a> -->
+            <a class="button button-light" href="reservations.html">Rezervovat pobyt <span aria-hidden="true">↗</span></a>
+            <a class="text-link hero-photo-link" href="photos.html">Prohlédnout fotografie <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="hero-carousel-controls" role="group" aria-label="Ovládání fotografií">
           <button type="button" data-home-hero-direction="-1" aria-label="Předchozí fotografie">←</button>
           <button type="button" data-home-hero-direction="1" aria-label="Další fotografie">→</button>
         </div>
-        <!-- <div class="hero-note"><span class="note-line"></span><span>U řeky Sázavy</span></div> -->
-        <a class="scroll-cue" href="#zamecek" aria-label="Posunout na další sekci"><span></span></a>
+      </section>
+
+      <section class="photo-story section-pad" id="zamecek" aria-labelledby="photo-story-title">
+        <div class="page-width">
+          <div class="section-heading photo-story-heading">
+            <div>
+              <p class="eyebrow"><span></span> Chvilka u nás</p>
+              <h2 class="section-title" id="photo-story-title">Nejen místo.<br /><em>Atmosféra.</em></h2>
+            </div>
+            <p class="section-aside">Zahrada, pokoj, restaurace i svatební den — zastavte se na chvíli a nakoukněte do Zámečku.</p>
+          </div>
+          <div class="photo-story-grid">
+            <a class="photo-story-card photo-story-card-large" href="photos.html" aria-label="Pohled na Zámeček Kaliště">
+              <img src="https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200000080-6a6cd6b686/Zámeček%20Kaliště11.jpg" alt="Zámeček Kaliště v krajině" loading="lazy" />
+              <span>Zámeček a areál</span>
+            </a>
+            <a class="photo-story-card" href="restaurant.html" aria-label="Restaurace Zámečku Kaliště">
+              <img src="https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200000003-1a87f1b861/restaurace%20z%C3%A1me%C4%8Dek.jpg" alt="Interiér zámecké restaurace" loading="lazy" />
+              <span>Restaurace</span>
+            </a>
+            <a class="photo-story-card" href="vinarna.html" aria-label="Vinárna Zámečku Kaliště">
+              <img src="https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200000357-bd7fbbe7a0/vinarna_4.jpg" alt="Posezení v zámecké vinárně" loading="lazy" />
+              <span>Vinárna</span>
+            </a>
+            <a class="photo-story-card photo-story-card-wide" href="weddings.html" aria-label="Svatba na Zámečku Kaliště">
+              <img src="https://061a38cc1e.clvaw-cdnwnd.com/6bcaeae67997544c7cf5f5587b1cbe32/200000360-525b9544f0/svatby%20z%C3%A1me%C4%8Dek%20kali%C5%A1t%C4%9B.jpg" alt="Svatba na Zámečku Kaliště" loading="lazy" />
+              <span>Svatební chvíle</span>
+            </a>
+          </div>
+        </div>
       </section>
 
       <section class="news section-pad" aria-labelledby="news-title">
@@ -168,7 +195,7 @@
         
       </section>
 
-      <section class="welcome section-pad" id="zamecek">
+      <section class="welcome section-pad">
         <div class="welcome-grid page-width">
           <div class="welcome-image-wrap">
             <div class="welcome-carousel" role="region" aria-roledescription="carousel" aria-label="Fotografie Zámečku Kaliště">
@@ -237,7 +264,6 @@
                 alt="Rekreační objekt u řeky"
                 loading="lazy"
               />
-              <span class="stay-overlay"></span>
               <span class="stay-card-content"><span class="card-kicker">Soukromí a pohodlí</span><strong>Rekreační objekt</strong><span class="card-arrow">Zjistit více <b aria-hidden="true">↗</b></span></span>
             </a>
             <a class="stay-card stay-card-top" href="apartments.html?unit=kamenny-apartman-u-rytire">
@@ -246,7 +272,6 @@
                 alt="Kamenný apartmán U Rytíře"
                 loading="lazy"
               />
-              <span class="stay-overlay"></span>
               <span class="stay-card-content"><span class="card-kicker">Čtyři lůžka · ověřte kapacitu</span><strong>Apartmán U Rytíře</strong><span class="card-arrow">Zjistit více <b aria-hidden="true">↗</b></span></span>
             </a>
             <a class="stay-card stay-card-bottom" href="accommodations.html">
@@ -255,7 +280,6 @@
                 alt="Koupelna v jednom z pokojů"
                 loading="lazy"
               />
-              <span class="stay-overlay"></span>
               <span class="stay-card-content"><span class="card-kicker">Pohodlí po svém</span><strong>Pokoje s koupelnou</strong><span class="card-arrow">Zjistit více <b aria-hidden="true">↗</b></span></span>
             </a>
           </div>
